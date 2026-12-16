@@ -1,0 +1,34 @@
+# StudyWise
+
+Three available courses and one upcoming course, with a shared local rewards wallet and customization shop.
+
+## Files
+- `index.html` — StudyWise hub
+- `netwise.html` — NETWISE: Networking Fundamentals
+- `compwise.html` — COMPWISE: Computer Maintenance
+- `webwise.html` — WEBWISE: HTML & CSS
+- PYWISE — Python Programming (coming soon; preview card only)
+
+## Rewards
+- Correct answer: +5 coins (once per question)
+- Finish a quiz: +10 coins (once per quiz)
+- Perfect score: +20 bonus coins (once per quiz)
+- Complete a chapter: +30 coins (once per chapter)
+- Shop: 18 themes and 25 font styles, including Cooper-inspired chunky display fonts, rounded fonts, modern sans-serifs, elegant serifs, handwritten styles and coding fonts. Google Fonts are loaded online when available; sensible system-font fallbacks remain in place.
+- Coins, purchases, equipped choices and course progress are saved in the visitor's browser using local storage.
+
+Rewards are one-time per question, quiz and chapter to prevent repeated retries from generating unlimited coins. Data is local to each browser and is not shared between devices.
+
+## Run / publish
+Extract the ZIP, keep the four HTML files together, and open `index.html`. For GitHub Pages, upload the files to the repository root, then choose **Settings → Pages → Deploy from a branch → main → /(root)**.
+
+
+Existing completed chapters are recognised automatically on the first visit after this update. Each verified completed chapter grants its one-time 30-coin chapter reward. Past individual quiz answers are not stored by the earlier course versions, so those answer/quiz rewards cannot be reconstructed retroactively.
+
+
+Quiz feedback update: after answering, the correct option is highlighted green; an incorrect selected option is highlighted red; an explanation appears below. True/False choices always appear in True → False order.
+
+
+
+## Single-package offline fonts (v9)
+All bundled font files are embedded directly inside each HTML page. There is no separate `fonts/` folder to upload or keep beside the pages. Upload the four HTML files to the repository root; `FONT-LICENSES.txt` is included for attribution/reference. The bundled font previews and selected fonts work without external font hosting.
