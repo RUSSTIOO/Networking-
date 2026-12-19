@@ -1,0 +1,619 @@
+<!doctype html><html lang="en"><head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NETWISE – Networking Fundamentals</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1128;--c:#121c3d;--t:#e6ecff;--m:#9fb0da;--cy:#38d9f5;--pu:#a78bfa;--l:#26345f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.65 system-ui,sans-serif}
+header{position:sticky;top:0;background:#0a1128f2;border-bottom:1px solid var(--l);padding:10px 14px;z-index:2}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px}a{color:var(--cy)}
+nav a,button,.btn{background:var(--c);border:1px solid var(--l);color:var(--t);border-radius:10px;padding:8px 12px;text-decoration:none;font:inherit;white-space:nowrap;cursor:pointer}
+nav a.on{border:2px solid var(--cy);padding:7px 11px;color:var(--cy);background:color-mix(in srgb,var(--cy) 12%,var(--c));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cy) 28%,transparent),0 0 10px color-mix(in srgb,var(--cy) 22%,transparent);font-weight:750;outline:none;position:static}input{width:100%;background:var(--c);border:1px solid var(--l);color:var(--t);border-radius:10px;padding:9px;font-size:16px}
+main{max-width:780px;margin:auto;padding:16px;animation:f .3s}@keyframes f{from{opacity:0}}
+h1{line-height:1.2;color:var(--cy)}h2{color:var(--pu);font-size:1.2rem}
+.card,details{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:14px 16px;margin:12px 0}summary{cursor:pointer;color:var(--cy);font-weight:600}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--l);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--cy)}
+.bar{height:8px;background:var(--l);border-radius:8px}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--cy),var(--pu))}
+.opt{display:block;width:100%;text-align:left;white-space:normal;margin:6px 0}.quiz-feedback{margin:18px 0 0;padding:0 2px;font-size:1.08rem;line-height:1.75;font-weight:650;color:var(--t)}.quiz-feedback.correct{color:#86efac}.quiz-feedback.incorrect{color:#e6ecff}.ok{border-color:#4ade80;background:#14452f}.no{border-color:#f87171;background:#4a1d28}
+.figs{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0;text-align:center;flex:1 1 130px}svg{width:100%;max-width:170px}.row{display:flex;justify-content:space-between;gap:8px;margin:20px 0;flex-wrap:wrap}
+</style><link rel="stylesheet" href="studywise-fonts.css">
+<link rel="stylesheet" href="studywise-upgrade.css">
+<script src="studywise-upgrade.js" defer></script>
+</head><body><header><a href="index.html" title="Back to StudyWise">← StudyWise</a> · <a href="#home"><b>⌂ NETWISE</b></a><input id="s" type="search" placeholder="Search all lessons…" aria-label="Search lessons"><nav id="n"></nav></header><main id="m"></main><script>
+const tb=r=>{const a=r.split(';').map(x=>x.split('|'));return '<div class="w"><table>'+a.map((x,i)=>'<tr>'+x.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>'};
+const tb2=r=>{const a=r.split('~').map(x=>x.split('|'));return '<div class="w"><table>'+a.map((x,i)=>'<tr>'+x.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>'};
+const ul=s=>'<ul>'+s.split(';').map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const fig=(name,n,e,bus)=>{const p=n.split(' ').map(x=>x.split(',').map(Number));return `<figure><svg viewBox="0 0 100 100" role="img" aria-label="${name}">`+(bus?'<path d="M5 50H95" stroke="#a78bfa" stroke-width="3"/>':'')+e.split(' ').filter(x=>x).map(x=>{const[a,b]=x.split('-');return `<path d="M${p[a]}L${p[b]}" stroke="#a78bfa" stroke-width="2"/>`}).join('')+p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="7" fill="#38d9f5"/>`).join('')+`</svg><figcaption>${name}</figcaption></figure>`};
+const P='50,10 90,40 75,90 25,90 10,40';
+const C=[
+{t:'Introduction to Computer Networking',s:[
+['What is a network?','<p>A <b>computer network</b> is two or more devices connected so they can exchange data and share resources. Think of roads between houses: devices are the houses, links are the roads, data is the traffic.</p>'],
+['Why use networks?',ul('<b>Share resources</b>: one printer for a whole office;<b>Share data</b>: files and databases;<b>Communicate</b>: email, chat, video calls;<b>Save money</b> and manage centrally;<b>Back up</b> and access data remotely')],
+['Components',tb('Part|Meaning|Example;Node|Any device that sends, receives or forwards data|Phone, PC, printer, router;Link|Path between nodes, wired or wireless|Cable, Wi-Fi;Interface|Point where a device joins a link|Ethernet port;NIC|Network Interface Card: hardware that connects a device; has a MAC address|Wi-Fi adapter;Protocol|Agreed rules for communication|TCP/IP, HTTP')+'<p>🧠 A protocol is like a shared language: both sides must use it.</p>'],
+['Network characteristics',ul('<b>Performance</b>: speed and delay;<b>Reliability</b>: how rarely it fails and how fast it recovers;<b>Scalability</b>: can grow without slowing badly;<b>Security</b>: blocks unauthorised access and loss;<b>Availability</b>: ready when needed')],
+['PAN, LAN, MAN, WAN',tb('Type|Area (typical)|Example|Notes;PAN|A few metres|Phone + earbuds (Bluetooth)|Personal;LAN|Home, school, building|Office Wi-Fi|Fast, privately owned;MAN|A city|City-wide campus or cable network|Links many LANs;WAN|Countries, world|The Internet|Uses provider links; more delay')+'<p>🧠 Size order: <b>P</b>lease <b>L</b>et <b>M</b>e <b>W</b>in.</p>'],
+['Advantages and disadvantages of network types',tb2('Type|Advantages|Disadvantages~PAN|Convenient personal connections, low cost, little setup|Short range, possible interference, usually only a few devices~LAN|Fast local communication, easy resource sharing, usually managed by one organisation|Limited geographic area, requires setup and maintenance~MAN|Connects multiple LANs across a city, useful for organisations with several sites|More complex and costly than a LAN, may depend on service providers~WAN|Connects users and networks over very large distances, supports global communication|Can be expensive, may have higher delay, depends on carrier links and many networks')+'<p>These are typical trade-offs; actual performance depends on the design and provider.</p>']],
+k:'Node = device; link = path; protocol = rules.;PAN < LAN < MAN < WAN.;The Internet is the largest WAN.',
+tf:[['A network needs at least two connected devices.','True','The lesson defines a network as two or more connected devices.'],['A WAN normally covers a smaller area than a PAN.','False','A WAN covers very large distances; a PAN covers a personal space.'],['A NIC connects a device to a network.','True','A NIC is the network interface hardware.']],q:[['Which is a set of communication rules?','Protocol|NIC|Node|Link','Protocols define format, order and actions.'],['Earbuds paired to your phone form a…','PAN|LAN|MAN|WAN','It covers one person’s space.'],['A NIC is used to…','Connect a device to a network|Cool the CPU|Store files|Display video','It is the network hardware of a device.'],['A network that grows without losing much performance is…','Scalable|Simplex|Passive|Analog','Scalability means room to grow.'],['Which covers a city?','MAN|PAN|LAN|NIC','M stands for Metropolitan.']]},
+{t:'Data Communication',s:[
+['Basics','<p><b>Data communication</b> is the exchange of data between devices over a transmission medium. It should be delivered to the right place, accurate, on time, and with little jitter.</p>'],
+['Five components',tb('Component|Role|Like posting a letter;Message|The information|The letter;Sender|Creates and sends it|You;Receiver|Gets it|Your friend;Medium|Path it travels|Postal route;Protocol|Rules|Addressing format')+'<p>🧠 <b>M</b>y <b>S</b>ister <b>R</b>eads <b>M</b>any <b>P</b>oems.</p>'],
+['Message types',ul('<b>Text</b>: characters coded as bits (ASCII, Unicode);<b>Images</b>: grids of pixels;<b>Audio</b>: continuous sound, sampled into bits;<b>Video</b>: a fast sequence of images, usually with audio')],
+['Direction of flow',tb('Mode|Direction|Example;Simplex|One way only|Keyboard to PC, TV broadcast;Half-duplex|Both ways, one at a time|Walkie-talkie;Full-duplex|Both ways at once|Phone call')],
+['Analog, digital, ADC, DAC','<p><b>Analog</b> signals change smoothly (like a ramp). <b>Digital</b> signals use separate levels, such as 0 and 1 (like stairs). Digital resists noise better.</p><p><b>ADC</b> turns analog into digital (microphone recording): sample, quantise, encode. <b>DAC</b> turns digital back into analog (speaker playback).</p>'],
+['Performance terms',tb('Term|Meaning|Water-pipe picture;Bandwidth|Range of frequencies (Hz), or in networking the maximum bits per second|Pipe width;Data rate|Bits actually sent per second (bps)|Water flowing;Capacity|Maximum rate a channel can carry|Most the pipe can take;Latency|Delay from source to destination|Travel time;Jitter|Variation in delay|Uneven spurts;Packet loss|Packets that never arrive|Leaks')+'<p>Latency = propagation + transmission + queuing + processing delay. Jitter and loss hurt calls and games most.</p>']],
+k:'Five parts: message, sender, receiver, medium, protocol.;Half-duplex takes turns; full-duplex does not.;ADC: analog→digital. DAC: digital→analog.',
+tf:[['Full-duplex communication allows both sides to send at the same time.','True','Full-duplex supports simultaneous two-way communication.'],['Jitter means the total delay from source to destination.','False','Latency is delay; jitter is variation in delay.'],['A microphone recording uses ADC to convert analog sound into digital data.','True','ADC performs analog-to-digital conversion.']],q:[['A walkie-talkie is…','Half-duplex|Simplex|Full-duplex|Multipoint only','Both talk, but in turns.'],['Variation in packet delay is…','Jitter|Latency|Bandwidth|Capacity','Latency is the delay; jitter is how much it varies.'],['A microphone recording to a file needs…','ADC|DAC|A hub|A gateway','Sound is analog; files are digital.'],['Which is NOT one of the five components?','Topology|Message|Medium|Protocol','The others are sender and receiver.'],['Data rate is measured in…','Bits per second|Metres|Volts|Pixels','For example Mbps.']]},
+{t:'Networking Devices',s:[
+['Hub','<p>Repeats incoming bits out of <b>every other port</b>, like shouting in a room. All ports share bandwidth and one collision domain; half-duplex.</p>'+ul('<b>Passive hub</b>: only connects wires, no boosting;<b>Active hub</b>: powered; regenerates the signal')],
+['Hub: advantages and disadvantages',tb2('Advantages|Disadvantages~Simple and inexpensive, easy to connect basic devices|Sends traffic to every port, wastes bandwidth, all devices share one collision domain, offers less privacy, uses half-duplex and is largely obsolete')],
+['Switch','<p>Learns <b>MAC addresses</b> and sends each frame only to the right port, like a mail clerk. Each port is its own collision domain.</p>'+ul('<b>Unmanaged</b>: plug and play, cheap;<b>Managed</b>: full control (VLANs, monitoring, security);<b>Smart</b>: limited management, a middle choice')],
+['Switch: advantages and disadvantages',tb2('Advantages|Disadvantages~Forwards frames to the needed port, reduces unnecessary traffic, each port has its own collision domain, supports efficient full-duplex links|Costs more than a basic hub, managed models need configuration and skill, a failed central switch can interrupt connected devices')],
+['Router','<p>The <b>traffic director</b>: connects different networks and uses <b>IP addresses</b> and a routing table to choose where packets go.</p>'+ul('<b>Home</b>: shares one internet connection;<b>Enterprise</b>: larger, secure business networks;<b>Core</b>: very fast routers in the backbone;<b>Wireless</b>: router with a built-in Wi-Fi access point')],
+['Router: advantages and disadvantages',tb2('Advantages|Disadvantages~Connects different networks, chooses routes using IP addresses, can support traffic control, security and internet sharing|More expensive and complex than a switch, needs configuration, incorrect settings or failure can interrupt network access')],
+['Repeater','<p>Regenerates a weak signal so it travels farther. It does not read addresses or filter.</p>'],
+['Repeater: advantages and disadvantages',tb2('Advantages|Disadvantages~Extends the distance a signal can travel, can help cover a larger area|Does not filter traffic or understand addresses, cannot fix every source of poor signal, may extend unwanted noise or interference along with the signal')],
+['Bridge','<p>Joins LAN segments and filters frames by MAC address.</p>'+ul('<b>Transparent</b>: learns addresses itself; devices don’t notice it;<b>Source-route</b>: the sender puts the path in the frame (Token Ring);<b>Translation</b>: joins different LAN types, such as Ethernet and Token Ring')],
+['Bridge: advantages and disadvantages',tb2('Advantages|Disadvantages~Filters local traffic using MAC addresses, can reduce unnecessary traffic between LAN segments, joins network segments|Usually less capable and scalable than modern switches, adds equipment and configuration, does not route between IP networks')],
+['Gateway','<p>A translator between networks using <b>different protocols</b> or data formats. It can work at any layer up to the application layer. (A “default gateway” usually means your local router.)</p>'],
+['Gateway: advantages and disadvantages',tb2('Advantages|Disadvantages~Allows systems using different protocols or formats to communicate, can connect otherwise incompatible systems|Translation can add delay, configuration can be complex, gateways may become costly or a point of failure')],
+['Compare',tb('Device|Main job|Uses|OSI layer;Repeater|Boost signal|Bits|1;Hub|Copy to all ports|Bits|1;Bridge|Join and filter segments|MAC|2;Switch|Forward to one port|MAC|2;Router|Join networks|IP|3;Gateway|Translate protocols|Protocols|Up to 7')+'<p>🧠 Hub shouts, switch whispers, router navigates, gateway translates.</p>']],
+k:'Hub: all ports. Switch: the right port.;Switch uses MAC; router uses IP.;A switch is like a multiport bridge.',
+tf:[['A hub forwards incoming data to every other port.','True','A hub repeats incoming bits to all other ports.'],['A switch learns MAC addresses to forward frames.','True','The switch uses MAC addresses to select the destination port.'],['A router connects devices only within the same LAN.','False','A router connects different networks.']],q:[['Which device sends data to every port?','Hub|Switch|Router|Gateway','A hub does not read addresses.'],['A router forwards using…','IP addresses|MAC addresses only|Colours|Signal strength only','Routing is a layer 3 job.'],['Which switch offers VLANs and full control?','Managed|Unmanaged|Passive|Repeater','Managed switches are configurable.'],['Joining systems with different protocols needs a…','Gateway|Repeater|Passive hub|Cable','A gateway translates.'],['A repeater’s purpose is to…','Regenerate signals|Assign IPs|Filter by MAC|Encrypt','It extends distance.']]},
+{t:'Transmission Media',s:[
+['Guided vs unguided','<p><b>Guided</b> media are physical paths (cables). <b>Unguided</b> media send signals through air or space (wireless).</p>'],
+['Twisted pair','<p>Pairs of copper wires twisted to reduce interference and crosstalk. Common connector: RJ-45.</p>'+ul('<b>UTP</b> (unshielded): cheap, flexible, easy; more exposed to interference. Homes and offices;<b>STP</b> (shielded): better noise protection; costlier, stiffer, needs grounding. Factories')],
+['UTP vs STP: advantages and disadvantages',tb2('Cable|Advantages|Disadvantages~UTP|Low cost, flexible, easy to install, common in homes and offices|No extra shielding, more affected by electromagnetic interference than STP~STP|Shielding helps reduce electromagnetic interference, useful in electrically noisy areas|More expensive, thicker and less flexible, correct grounding and installation matter')],
+['Coaxial','<p>A central conductor, insulator, metal shield and outer jacket. Better shielding and reach than UTP, but bulkier. Used for cable TV and broadband.</p>'],
+['Coaxial: advantages and disadvantages',tb2('Advantages|Disadvantages~Good shielding against interference, can carry signals over longer distances than many basic twisted-pair links, widely used for cable services|Bulkier and less flexible than twisted pair, installation and connectors can be less convenient, less common for modern office Ethernet cabling')],
+['Fiber optic','<p>Sends <b>light</b> through glass or plastic. Huge bandwidth, very long reach, immune to electrical interference, hard to tap. Costlier to install and fragile to bend.</p>'+tb('|Single-mode|Multimode;Core|Very small (~9 µm)|Larger (50–62.5 µm);Light|One path, laser|Many paths, LED or VCSEL;Distance|Many km|Up to a few hundred m at high speed;Use|Long-haul, providers|Buildings, data centres;Cost|Costlier equipment|Cheaper equipment')],
+['Fiber optic: advantages and disadvantages',tb2('Advantages|Disadvantages~Very high bandwidth, supports long distances, immune to electromagnetic interference, difficult to tap without detection|Cable and equipment can cost more, installation and repair require specialist care, fibre can be damaged by excessive bending')],
+['Wireless',tb2('Type|Advantages|Disadvantages|Used for~Radio waves|Pass through walls, travel in all directions|Can suffer interference and may be easier to intercept|Wi-Fi, Bluetooth, FM~Microwaves|Can provide high capacity over long links|Usually need line of sight, heavy rain can weaken some high-frequency links|Satellite, tower links~Infrared|Low cost, signals generally stay within a room|Blocked by walls, very short range|TV remotes')],
+['Wireless media: advantages and disadvantages',tb2('Advantages|Disadvantages~Mobility, fewer cables, can connect devices where wiring is difficult, quick to extend coverage|Can suffer interference and obstacles, radio capacity is shared, coverage is limited, security must be configured carefully')],
+['Compare all','<p>Typical values; real results depend on category and equipment.</p>'+tb('Medium|Speed|Distance|Cost;Twisted pair|100 Mbps–10 Gbps|100 m|Low;Coaxial|Mbps to Gbps|Hundreds of m|Medium;Fiber|10s–100s of Gbps and more|m to many km|Higher;Radio (Wi-Fi)|Mbps to Gbps|Tens of m|Low–medium;Microwave|Mbps to Gbps|km (tower links)|Medium–high;Infrared|Low to moderate|A few m|Low')]],
+k:'Guided = cable; unguided = wireless.;Single-mode goes farther than multimode.;Twisting reduces crosstalk.',
+tf:[['Fiber-optic cable carries data using light.','True','Fiber sends light through glass or plastic.'],['UTP has extra shielding compared with STP.','False','STP has shielding; UTP does not.'],['Radio waves are an unguided transmission medium.','True','Wireless signals travel without a physical cable guiding them.']],q:[['Which is immune to electrical interference?','Fiber|UTP|Coaxial|STP','It carries light, not electricity.'],['Best for a very long link?','Single-mode fiber|Multimode fiber|Infrared|UTP','One light path means less spreading.'],['STP differs from UTP by having…','Shielding|Glass cores|No copper|No twists','The shield reduces noise.'],['A TV remote usually uses…','Infrared|Microwave|Coaxial|Fiber','Short range and cheap.'],['Which is unguided?','Radio waves|Coaxial|Fiber|STP','No physical path guides it.']]},
+{t:'Topologies, Architectures & Ethernet',s:[
+['Connections','<p><b>Point-to-point</b>: a dedicated link between two devices. <b>Multipoint</b>: several devices share one link.</p>'],
+['Topologies','<p>A topology is the layout of a network.</p><div class="figs">'+fig('Mesh',P,'0-1 0-2 0-3 0-4 1-2 1-3 1-4 2-3 2-4 3-4')+fig('Star','50,50 '+P,'0-1 0-2 0-3 0-4 0-5')+fig('Bus','20,20 40,80 65,20 85,80 20,50 40,50 65,50 85,50','0-4 1-5 2-6 3-7',1)+fig('Ring',P,'0-1 1-2 2-3 3-4 4-0')+fig('Hybrid (stars on a backbone)','25,50 75,50 10,15 10,85 90,15 90,85','0-1 0-2 0-3 1-4 1-5')+'</div>'+tb2('Topology|Advantages|Disadvantages~Mesh|Very reliable, dedicated links can improve privacy|Costly, requires much cabling and many ports~Star|Easy to add devices and troubleshoot individual links|Failure of the central hub or switch can stop communication~Bus|Cheap, uses relatively little cable|A backbone cable failure can stop the network, collisions can occur~Ring|Orderly access, predictable performance under controlled access methods|A break can disrupt a single ring unless redundancy is provided~Hybrid|Flexible and scalable, combines useful features of topologies|More complex to design, manage and maintain, can be costly')+'<p>Full mesh links = n(n−1)/2. For 5 devices: 10.</p>'],
+['Peer-to-peer vs client-server',tb2('Topic|Peer-to-peer|Client-server~Roles|Each device can both request and share resources|Dedicated servers provide services, clients request them~Advantages|Low cost, simple to set up, no dedicated server required|Centralised management, easier to apply consistent security and backups, can scale for larger organisations~Disadvantages|Harder to manage and secure as the number of devices increases, no central backup by default|Server and maintenance costs, server failure can affect many clients~Example|Small direct file-sharing setup|Websites and email')],
+['Ethernet and IEEE 802.3','<p><b>Ethernet</b> is the most common wired LAN technology. <b>IEEE 802.3</b> is its standard, covering the physical layer and MAC sublayer. Data travels in frames with source and destination MAC addresses. Old shared Ethernet used CSMA/CD (listen, send, back off after a collision); full-duplex switched links don’t need it.</p>'+tb('Version|Speed|Standard|Typical media;Ethernet|10 Mbps|802.3|Coax, UTP;Fast Ethernet|100 Mbps|802.3u|UTP, fiber;Gigabit|1 Gbps|802.3z (fiber), 802.3ab (UTP)|Fiber, Cat5e+;10 Gigabit|10 Gbps|802.3ae (fiber), 802.3an (UTP)|Fiber, Cat6a')]],
+k:'Star is the most common LAN layout.;Mesh is most reliable but costliest.;Speeds: 10 → 100 → 1000 → 10000 Mbps.',
+tf:[['A star topology commonly uses a central device.','True','Devices connect through a central hub or switch.'],['A full mesh with six devices has six links.','False','The formula gives 6×5÷2 = 15 links.'],['IEEE 802.3 is the Ethernet standard.','True','The lesson identifies IEEE 802.3 as the Ethernet standard.']],q:[['If the central switch fails in a star…','All communication through it stops|Nothing changes|Only one PC stops|It becomes a mesh','Every path goes through the centre.'],['Links in a full mesh of 6 devices?','15|6|12|30','6×5÷2 = 15.'],['Fast Ethernet runs at…','100 Mbps|10 Mbps|1 Gbps|10 Gbps','It is 802.3u.'],['Which standard defines Ethernet?','IEEE 802.3|IEEE 802.11|HTTP|IEEE 1394','802.11 is Wi-Fi.'],['Central servers answering requests describes…','Client-server|Peer-to-peer|Bus|Simplex','Clients ask, servers respond.']]}];
+let done=[];try{done=JSON.parse(localStorage.netwise||'[]')}catch(e){}
+const $=id=>document.getElementById(id),m=$('m');
+const save=i=>{if(!done.includes(i)){done.push(i);try{localStorage.netwise=JSON.stringify(done)}catch(e){}if(window.StudyWiseRewards)StudyWiseRewards.chapter('netwise',i)}prog()};
+const prog=()=>document.querySelectorAll('.prog').forEach(e=>e.innerHTML=`<p>${done.length}/5 chapters completed</p><div class="bar"><i style="width:${done.length*20}%"></i></div>`+C.map((c,i)=>`<p>${done.includes(i)?'✅':'⬜'} <a href="#c${i}">${i+1}. ${c.t}</a></p>`).join(''));
+function quiz(box,qs,finish){let n=0,score=0;qs.forEach(([q,o,why,kind],i)=>{const d=document.createElement('details');d.className='card quiz-question';const head=document.createElement('summary');head.textContent=`Question ${i+1}: ${kind?'True or False — ':'Multiple choice — '}${q}`;d.append(head);const tf=!!kind||/^true\s*\|\s*false$/i.test(o.trim()),right=kind?o:o.split('|')[0],f=document.createElement('p');f.className='quiz-feedback';f.setAttribute('aria-live','polite');(tf?['True','False']:o.split('|').sort(()=>Math.random()-.5)).forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;b.onclick=()=>{d.querySelectorAll('button').forEach(y=>{y.disabled=true;if(y.textContent==right)y.classList.add('ok')});const good=x==right;if(window.StudyWiseRewards)StudyWiseRewards.answer('netwise',location.hash||'#home',i,good);if(!good)b.classList.add('no');f.classList.add(good?'correct':'incorrect');f.textContent=(good?'✔ Correct. ':'✘ The answer is “'+right+'”. ')+why;score+=good;if(++n==qs.length){if(window.StudyWiseRewards)StudyWiseRewards.quizDone('netwise',location.hash||'#home',score,qs.length);finish(score)}};d.append(b)});d.append(f);box.append(d)})}
+function route(){const h=location.hash.slice(1)||'home';$('s').value='';scrollTo(0,0);$('n').innerHTML=['home','c0','c1','c2','c3','c4','rev'].map((x,i)=>`<a href="#${x}" class="${x==h?'on':''}">${i==0?'Home':i==6?'Revision':'Ch '+i}</a>`).join('');
+const i=+h.slice(1),c=h[0]=='c'&&C[i];
+if(c){m.innerHTML=`<h1>${i+1}. ${c.t}</h1>`+c.s.map(([t,b],j)=>`<details id="x${j}" open><summary>${t}</summary>${b}</details>`).join('')+`<div class="card"><h2>⭐ Remember</h2>${ul(c.k)}</div><h2>Quiz: 5 multiple-choice + 3 true/false (score 7/8 to complete)</h2><div id="q"></div><p id="r"></p><button id="d">${done.includes(i)?'✅ Completed':'Mark chapter complete'}</button><div class="row">${i?`<a class="btn" href="#c${i-1}">← Previous</a>`:'<a class="btn" href="#home">← Home</a>'}${i<4?`<a class="btn" href="#c${i+1}">Next →</a>`:'<a class="btn" href="#rev">Revision →</a>'}</div>`;
+const mark=()=>{save(i);$('d').textContent='✅ Completed'};$('d').onclick=mark;
+const run=()=>quiz($('q'),[...c.q,...c.tf.map(([q,a,why])=>[q,a,why,'True|False'])],s=>{$('r').innerHTML=`<b>Score: ${s}/8</b> <button id="again">Retry quiz</button>`;$('again').onclick=()=>{$('q').innerHTML=$('r').innerHTML='';run()};if(s>=7)mark()});run()}
+else if(h=='rev'){m.innerHTML='<h1>Revision</h1>'+C.map((c,i)=>`<details><summary>${i+1}. ${c.t}</summary>${ul(c.k)}<a href="#c${i}">Open full chapter</a></details>`).join('')+'<h2>Final quiz: 25 multiple-choice + 15 true/false questions</h2><div id="q"></div><p id="r"></p>';quiz($('q'),C.flatMap(c=>[...c.q,...c.tf.map(([q,a,why])=>[q,a,why,'True|False'])]),s=>$('r').innerHTML=`<b>Final score: ${s}/40</b>`)}
+else{m.innerHTML=`<h1>Networking Fundamentals, made clear</h1><p>Five short chapters with plain explanations, diagrams and quizzes.</p><a class="btn" href="#c0">Start learning →</a><div class="card prog"></div><a class="btn" href="#rev">Revision and final quiz</a>`;prog()}}
+$('s').oninput=e=>{const v=e.target.value.trim().toLowerCase();if(!v){route();return}const d=document.createElement('div');let out='';C.forEach((c,i)=>c.s.forEach(([t,b],j)=>{d.innerHTML=b.replace(/></g,'> <');const x=t+' '+d.textContent,p=x.toLowerCase().indexOf(v);if(p>=0)out+=`<div class="card"><button data-c="${i}" data-s="${j}">Ch ${i+1}: ${t}</button><p>…${x.slice(Math.max(0,p-40),p+90).replace(/</g,'&lt;')}…</p></div>`}));m.innerHTML='<h2>Search results</h2>'+(out||'<p>No matches. Try “router” or “fiber”.</p>');m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const{c,s}=b.dataset;if(location.hash=='#c'+c)route();else{history.pushState(null,'','#c'+c);route()}$('x'+s).scrollIntoView({block:'center'})})};
+onhashchange=route;onpopstate=route;route();
+</script>
+<style id="studywise-rewards-style">
+
+
+:root{--sw-bg:#0a1128;--sw-panel:#121c3d;--sw-text:#e6ecff;--sw-muted:#9fb0da;--sw-a:#38d9f5;--sw-b:#a78bfa;--sw-border:#26345f;--sw-font:system-ui,sans-serif}
+body{background:radial-gradient(circle at 18% 0%,color-mix(in srgb,var(--sw-b) 22%,var(--sw-bg)),var(--sw-bg) 58%)!important;color:var(--sw-text)!important;font-family:var(--sw-font)!important}
+header{background:color-mix(in srgb,var(--sw-bg) 94%,transparent)!important;border-color:var(--sw-border)!important}
+a{color:var(--sw-a)}.card,details,a.card,.note,.demo{background:var(--sw-panel)!important;border-color:var(--sw-border)!important;color:var(--sw-text)!important}
+h1,h2,h3,summary{color:var(--sw-a)!important}button,.btn,nav a,input{background:var(--sw-panel)!important;border-color:var(--sw-border)!important;color:var(--sw-text)!important}
+.bar{background:var(--sw-border)!important}.bar i{background:linear-gradient(90deg,var(--sw-a),var(--sw-b))!important}
+#sw-dock{position:fixed;right:13px;bottom:13px;z-index:9998;display:flex;gap:8px;align-items:center;font:600 14px var(--sw-font);filter:drop-shadow(0 8px 20px #0008)}
+#sw-coins,#sw-open{padding:11px 13px;border-radius:999px;background:var(--sw-panel);color:var(--sw-text);border:1px solid var(--sw-border)}
+#sw-open{border-color:var(--sw-a);cursor:pointer}
+#sw-modal{position:fixed;inset:0;z-index:9999;background:#030712d9;display:none;align-items:center;justify-content:center;padding:12px}
+#sw-modal.open{display:flex}#sw-panel{width:min(900px,100%);max-height:88vh;overflow:auto;background:var(--sw-bg);color:var(--sw-text);border:1px solid var(--sw-border);border-radius:20px;padding:18px;font-family:var(--sw-font)}
+.sw-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.sw-tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}
+.sw-tabs button,.sw-item button,#sw-close{padding:9px 12px;border:1px solid var(--sw-border);border-radius:10px;background:var(--sw-panel);color:var(--sw-text);cursor:pointer}
+.sw-tabs .active{border-color:var(--sw-a);color:var(--sw-a)}.sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px;align-items:stretch}
+.sw-item{background:var(--sw-panel);border:1px solid var(--sw-border);border-radius:13px;padding:11px;min-width:0;overflow:hidden;box-sizing:border-box}.sw-swatch{height:43px;border-radius:9px;margin-bottom:8px}
+.sw-font-preview{height:108px;min-height:108px;width:100%;box-sizing:border-box;border-radius:10px;margin:0 0 10px;padding:10px 5px;background:var(--sw-bg);color:var(--sw-text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;text-align:center}
+.sw-font-glyph{display:block;max-width:100%;font-size:clamp(20px,6vw,27px);font-weight:700;line-height:1.1;white-space:nowrap;letter-spacing:-.4px}
+.sw-font-caption{display:block;max-width:100%;font-size:11px;font-weight:500;line-height:1.2;white-space:nowrap;letter-spacing:0;opacity:.82}
+.sw-item strong{font-size:15px;line-height:1.25;overflow-wrap:anywhere;min-height:2.5em}
+.sw-item small{line-height:1.35;min-height:1.35em}
+@media(max-width:390px){.sw-font-preview{height:100px;min-height:100px}.sw-font-glyph{font-size:21px}.sw-font-caption{font-size:10px}.sw-item{padding:9px}}
+
+.sw-item strong,.sw-item small{display:block}.sw-item small{color:var(--sw-muted);margin:4px 0}.sw-item button{width:100%;margin-top:7px}.sw-item button:disabled{opacity:.6}
+.sw-stat{display:inline-block;padding:8px 10px;margin:5px 5px 5px 0;background:var(--sw-panel);border:1px solid var(--sw-border);border-radius:10px}
+#sw-toast{display:none;position:fixed;z-index:10000;bottom:75px;left:50%;transform:translateX(-50%);padding:11px 15px;border:1px solid var(--sw-a);border-radius:11px;background:var(--sw-panel);color:var(--sw-text);max-width:90vw}
+@media(max-width:520px){#sw-dock{right:8px;bottom:8px}#sw-panel{padding:13px}.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:330px){.sw-grid{grid-template-columns:1fr}}
+</style>
+<div id="sw-dock"><div id="sw-coins">🪙 <b id="sw-balance">0</b></div><button id="sw-open" type="button">🎨 Shop</button></div>
+<div id="sw-modal" role="dialog" aria-modal="true" aria-labelledby="sw-title"><section id="sw-panel">
+<div class="sw-head"><div><h2 id="sw-title" style="margin:0">✨ StudyWise Store</h2><small>Learn, earn coins and customize your space.</small></div><button id="sw-close" type="button">✕ Close</button></div>
+<div><span class="sw-stat">🪙 <b id="sw-modal-balance">0</b> coins</span><span class="sw-stat">⭐ Level <b id="sw-level">1</b></span><span class="sw-stat">Equipped: <b id="sw-equipped">Midnight</b></span></div>
+<div class="sw-tabs"><button data-tab="themes" class="active">🎨 Themes</button><button data-tab="fonts">🔤 Fonts</button><button data-tab="avatar">🧍 Avatar</button><button data-tab="rewards">🏆 How to earn</button></div><div id="sw-content"></div>
+</section></div><div id="sw-toast" role="status" aria-live="polite"></div>
+<script id="studywise-rewards-script">
+(()=>{'use strict';
+const K='studywise_rewards_v1';
+const raw=[
+['midnight','Midnight',0,'#0a1128','#121c3d','#e6ecff','#9fb0da','#38d9f5','#a78bfa','#26345f'],
+['ocean','Ocean Blue',50,'#071b35','#10345a','#e4f3ff','#9fc7e8','#42c8ff','#3478e8','#24527c'],
+['galaxy','Galaxy',100,'#160d2d','#2a1948','#f2eaff','#c0a9df','#d58cff','#7b61ff','#513779'],
+['forest','Forest',75,'#0b211b','#143b2e','#e6fff2','#a8d7bf','#58e0a3','#b5df62','#28634a'],
+['sunset','Sunset',100,'#2b1420','#4a2430','#fff0e6','#e8b8a5','#ff9b62','#ff5d86','#75404b'],
+['rose','Rose Quartz',125,'#291522','#48253a','#ffedf5','#e2b7cb','#ff8fc5','#c084fc','#75405e'],
+['cyber','Cyberpunk',150,'#100b20','#21163b','#f7edff','#c9b6e8','#f0ff42','#ff48c4','#61428a'],
+['arctic','Arctic Ice',125,'#10202a','#1b3542','#effcff','#b5d4dc','#83f1f2','#80aaff','#3a6878'],
+['emerald','Emerald',150,'#071f1d','#103c36','#e5fff9','#a3d8cb','#4fffc1','#00b894','#236b5b'],
+['royal','Royal Purple',175,'#160d28','#2b1b49','#f5edff','#c8b5e5','#bb8cff','#f1a7ff','#63458c'],
+['cherry','Cherry Pop',150,'#260d19','#48172b','#fff0f4','#e8b2c2','#ff6b9a','#ffb86b','#79334f'],
+['gold','Golden Hour',200,'#241b0b','#423217','#fff8e5','#e2cf9c','#ffd166','#f4a261','#715525'],
+['mono','Monochrome',100,"\"SW Cousine\",monospace"],
+['lava','Lava Flow',225,'#230d0a','#421b14','#fff0e9','#e7b3a4','#ff784f','#ffc145','#743526'],
+['mint','Mint Candy',175,'#0c2424','#17413d','#eafff9','#b1e0d5','#73fbd3','#a3f7bf','#34766b'],
+['space','Deep Space',250,"\"SW Inter\",sans-serif"],
+['copper','Copper',200,'#211710','#3e2a1d','#fff3e7','#d9b99b','#e7a66a','#b86b42','#6b4931'],
+['aurora','Aurora',300,'#071b2a','#102e40','#eaffff','#a9d5db','#62f5c4','#b18cff','#2c6570']
+].map(x=>({id:x[0],name:x[1],price:x[2],bg:x[3],panel:x[4],text:x[5],muted:x[6],a:x[7],b:x[8],border:x[9]}));
+const fonts=[
+['system','System Modern',0,"\"SW Inter\",sans-serif"],
+['rounded','Rounded',60,"\"SW Comfortaa\",sans-serif"],
+['classic','Classic Serif',75,"\"SW EB Garamond\",serif"],
+['book','Bookish',100,"\"SW Roboto Slab\",serif"],
+['mono','Code Mode',100,'ui-monospace,SFMono-Regular,Consolas,monospace'],
+['humanist','Humanist',125,"\"SW Cabin\",sans-serif"],
+['compact','Compact',125,"\"SW Lato\",sans-serif"],
+['verdana','Clear & Wide',150,"\"SW Clear Sans\",sans-serif"],
+['editorial','Editorial',175,"\"SW EB Garamond\",serif"],
+['impact','Bold Display',200,"\"SW Lato\",sans-serif"],
+['hand','Handwritten',225,"\"SW Comic Neue\",cursive"],
+['terminal','Terminal',250,"\"SW Cousine\",monospace"],
+['cooper','Cooper Pop',275,"\"SW Comfortaa\",sans-serif"],
+['titan','Titan Display',300,"\"SW Lato\",sans-serif"],
+['fredoka','Fredoka',250,"\"SW Comfortaa\",sans-serif"],
+['baloo','Baloo',275,"\"SW Comic Neue\",cursive"],
+['bungee','Bungee',300,"\"SW Lato\",sans-serif"],
+['righteous','Righteous',250,"\"SW Cabin\",sans-serif"],
+['abril','Abril Fatface',300,"\"SW Roboto Slab\",serif"],
+['playfair','Playfair Display',250,"\"SW EB Garamond\",serif"],
+['space','Space Grotesk',225,'"Space Grotesk",Arial,sans-serif'],
+['outfit','Outfit',225,"\"SW Clear Sans\",sans-serif"],
+['caveat','Caveat',250,"\"SW Lobster\",cursive"],
+['marker','Permanent Marker',275,"\"SW Comic Neue\",cursive"],
+['dmmono','DM Mono',250,"\"SW Cousine\",monospace"]
+].map(x=>({id:x[0],name:x[1],price:x[2],stack:x[3]}));
+let s={coins:0,earned:0,claimed:[],ownedThemes:['midnight'],ownedFonts:['system'],theme:'midnight',font:'system'};
+try{s={...s,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id),save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+function toast(t){let x=$('sw-toast');x.textContent=t;x.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>x.style.display='none',2400)}
+function award(k,n,label){if(s.claimed.includes(k))return;s.claimed.push(k);s.coins+=n;s.earned+=n;save();if(typeof profile!=='undefined'){profile.xp=(profile.xp||0)+(label==='chapter completed'?60:label==='perfect score'?25:label==='quiz completed'?15:5);saveProfile();ensureLevelRewards();checkCourseUnlocks()}update();if(n)toast('+'+n+' coins · '+label)}
+function apply(){let t=raw.find(x=>x.id===s.theme)||raw[0],f=fonts.find(x=>x.id===s.font)||fonts[0],r=document.documentElement;
+[['--sw-bg',t.bg],['--sw-panel',t.panel],['--sw-text',t.text],['--sw-muted',t.muted],['--sw-a',t.a],['--sw-b',t.b],['--sw-border',t.border],['--sw-font',f.stack],['--bg',t.bg],['--c',t.panel],['--t',t.text],['--m',t.muted],['--cy',t.a],['--pu',t.b],['--l',t.border]].forEach(([k,v])=>r.style.setProperty(k,v))}
+function update(){if(!$('sw-balance'))return;$('sw-balance').textContent=s.coins;$('sw-modal-balance').textContent=s.coins;$('sw-level').textContent=(typeof profile!=='undefined'?xpLevel():1+Math.floor(s.earned/250));$('sw-equipped').textContent=(raw.find(x=>x.id===s.theme)||raw[0]).name;apply()}
+let tab='themes';
+function render(){let root=$('sw-content');if(tab==='rewards'){root.innerHTML='<div class="sw-grid">'+[['📘','Correct answer','+5 coins'],['🧠','Finish a quiz','+10 coins'],['💯','Perfect quiz','+20 bonus coins'],['🏁','Complete a chapter','+30 coins']].map(x=>`<article class="sw-item"><div style="font-size:26px">${x[0]}</div><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join('')+'</div><p style="color:var(--sw-muted)">Each question, quiz and chapter can earn its reward only once on this browser. Retrying does not farm extra coins.</p>';return}
+let list=tab==='themes'?raw:fonts,owned=tab==='themes'?s.ownedThemes:s.ownedFonts,current=tab==='themes'?s.theme:s.font;
+root.innerHTML='<div class="sw-grid">'+list.map(x=>{let has=owned.includes(x.id),eq=current===x.id,preview=tab==='themes'?`<div class="sw-swatch" style="background:linear-gradient(120deg,${x.a},${x.b})"></div>`:`<div class="sw-font-preview" style="font-family:${x.stack}"><span class="sw-font-glyph">Aa Bb 123</span><span class="sw-font-caption">StudyWise · Learn boldly</span></div>`;
+return `<article class="sw-item">${preview}<strong>${x.name}</strong><small>${eq?'Currently equipped':has?'Owned':x.price+' coins'}</small><button data-item="${x.id}" ${eq?'disabled':''}>${eq?'✓ Equipped':has?'Equip':'Unlock · '+x.price+' coins'}</button></article>`}).join('')+'</div>';
+root.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{let x=list.find(y=>y.id===b.dataset.item),own=tab==='themes'?s.ownedThemes:s.ownedFonts;if(!own.includes(x.id)){if(s.coins<x.price){toast('You need '+(x.price-s.coins)+' more coins.');return}s.coins-=x.price;own.push(x.id);toast('Unlocked '+x.name+'!')}if(tab==='themes')s.theme=x.id;else s.font=x.id;save();update();render()})
+}
+
+/* StudyWise student profile + XP system */
+const profileDefaults={name:'Student',xp:0,avatar:'🎓',nameColor:'#e6ecff',nameFont:'system',border:'none',ownedBorders:['none'],ownedNameColors:['#e6ecff'],ownedNameFonts:['system']};
+let profile={...profileDefaults};
+try{profile={...profile,...JSON.parse(localStorage.getItem('studywise_profile_v1')||'{}')}}catch(e){}
+const saveProfile=()=>{try{localStorage.setItem('studywise_profile_v1',JSON.stringify(profile))}catch(e){}};
+const profileBorders=[
+{id:'none',name:'Classic',price:0,css:'2px solid var(--sw-border)'},
+{id:'neon',name:'Neon Glow',price:150,css:'3px solid #38d9f5'},
+{id:'royal',name:'Royal',price:225,css:'3px solid #a78bfa'},
+{id:'gold',name:'Golden',price:300,css:'3px solid #ffd166'},
+{id:'emerald',name:'Emerald',price:250,css:'3px solid #4fffc1'},
+{id:'rainbow',name:'Prism',price:400,css:'3px double #ff8fc5'}
+];
+const nameColors=[['#e6ecff','Ice'],['#38d9f5','Cyan'],['#a78bfa','Violet'],['#ff8fc5','Rose'],['#ffd166','Gold'],['#4fffc1','Mint']];
+const nameFonts=[['system','Modern'],['rounded','Rounded'],['classic','Serif'],['mono','Mono'],['hand','Handwritten']];
+function xpLevel(){return 1+Math.floor(profile.xp/250)}
+ // One-time catch-up: award XP for achievements already recorded before XP existed.
+ if(!profile.xpBackfillV1){
+   const claimed=s.claimed||[];
+   const completedChapters=claimed.filter(k=>/^chapter:(netwise|compwise|webwise|pywise|islamwise):/.test(k)).length;
+   const completedQuizzes=claimed.filter(k=>/^quiz:(netwise|compwise|webwise|pywise|islamwise):/.test(k)).length;
+   const perfectQuizzes=claimed.filter(k=>/^perfect:(netwise|compwise|webwise|pywise|islamwise):/.test(k)).length;
+   profile.xp=(profile.xp||0)+completedChapters*60+completedQuizzes*15+perfectQuizzes*25;
+   profile.xpBackfillV1=true;saveProfile();
+ }
+
+function unlockedAvatars(){
+ const counts={netwise:0,compwise:0,webwise:0,pywise:0};
+ (s.claimed||[]).forEach(k=>{let m=k.match(/^chapter:(netwise|compwise|webwise|pywise|islamwise):/);if(m)counts[m[1]]++});
+ const out=[['🎓','Student']];
+ if(counts.netwise>=5)out.push(['🌐','NETWISE Graduate']);
+ if(counts.compwise>=5)out.push(['💻','COMPWISE Graduate']);
+ if(counts.webwise>=6)out.push(['🧩','WEBWISE Graduate']);
+ if(counts.pywise>=4)out.push(['🐍','PYWISE Graduate']);
+ return out;
+}
+function profileCSS(){
+ if(document.getElementById('sw-profile-style'))return;
+ const st=document.createElement('style');st.id='sw-profile-style';st.textContent=`
+ #sw-profile-open{position:fixed;right:14px;top:14px;bottom:auto;z-index:9998;border:1px solid var(--sw-border);background:var(--sw-panel);color:var(--sw-text);border-radius:999px;padding:11px 16px;font-weight:800;box-shadow:0 8px 24px #0005}
+ #sw-profile-modal{display:none;position:fixed;inset:0;z-index:10001;background:#030817d9;align-items:center;justify-content:center;padding:14px}
+ #sw-profile-modal.open{display:flex}
+ .sw-profile-card{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--sw-panel);color:var(--sw-text);border:1px solid var(--sw-border);border-radius:24px;padding:20px;box-shadow:0 20px 70px #0009}
+ .sw-profile-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+ .sw-profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:var(--sw-bg);border:3px solid var(--sw-border);flex:none}
+ .sw-profile-card input,.sw-profile-card select{width:100%;box-sizing:border-box;background:var(--sw-bg);color:var(--sw-text);border:1px solid var(--sw-border);border-radius:11px;padding:11px;margin:6px 0 12px}
+ .sw-profile-card button{background:var(--sw-bg);color:var(--sw-text);border:1px solid var(--sw-border);border-radius:11px;padding:9px 12px;margin:4px;font-weight:700}
+ .sw-profile-card button:disabled{opacity:.55}
+ .sw-profile-section{border-top:1px solid var(--sw-border);padding-top:12px;margin-top:12px}
+ .sw-profile-options{display:flex;flex-wrap:wrap;gap:6px}
+ .sw-profile-muted{color:var(--sw-muted);font-size:13px}
+ `;
+ document.head.appendChild(st);
+}
+function profileUI(){
+ profileCSS();
+ if(document.getElementById('sw-profile-open'))return;
+ const open=document.createElement('button');open.id='sw-profile-open';open.textContent='👤 Profile';document.body.appendChild(open);
+ const modal=document.createElement('div');modal.id='sw-profile-modal';modal.innerHTML=`<section class="sw-profile-card">
+ <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:20px">Student Profile</strong><button id="sw-profile-close">✕</button></div>
+ <div class="sw-profile-head"><div class="sw-profile-avatar" id="sw-profile-avatar"></div><div><div id="sw-profile-name-preview" style="font-size:20px;font-weight:900"></div><div id="sw-profile-level" class="sw-profile-muted"></div><div id="sw-profile-xp" class="sw-profile-muted"></div></div></div>
+ <label>Display name</label><input id="sw-profile-name" maxlength="20" placeholder="Enter your name">
+ <div class="sw-profile-section"><strong>Profile picture</strong><div id="sw-profile-avatars" class="sw-profile-options"></div><div class="sw-profile-muted">Course logos unlock after completing every chapter in that course.</div></div>
+ <div class="sw-profile-section"><strong>Name colour</strong><div id="sw-profile-colors" class="sw-profile-options"></div></div>
+ <div class="sw-profile-section"><strong>Name font</strong><div id="sw-profile-fonts" class="sw-profile-options"></div></div>
+ <div class="sw-profile-section"><strong>Profile borders</strong><div id="sw-profile-borders" class="sw-profile-options"></div></div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="sw-profile-save">Save profile</button></div>
+ </section>`;
+ document.body.appendChild(modal);
+ const $p=id=>document.getElementById(id);
+ function draw(){
+  const av=unlockedAvatars();$p('sw-profile-avatar').textContent=profile.avatar;$p('sw-profile-avatar').style.border=profileBorders.find(x=>x.id===profile.border)?.css||'2px solid var(--sw-border)';
+  $p('sw-profile-name-preview').textContent=profile.name;$p('sw-profile-name-preview').style.color=profile.nameColor;
+  const ff=fonts.find(x=>x.id===profile.nameFont);$p('sw-profile-name-preview').style.fontFamily=ff?.stack||'inherit';
+  $p('sw-profile-level').textContent='Level '+xpLevel();$p('sw-profile-xp').textContent=profile.xp+' XP · '+(250-profile.xp%250)+' XP to next level';
+  $p('sw-profile-name').value=profile.name;
+  $p('sw-profile-avatars').innerHTML=av.map(([emoji,label])=>`<button data-avatar="${emoji}" ${profile.avatar===emoji?'disabled':''}>${emoji} ${label}</button>`).join('');
+  $p('sw-profile-colors').innerHTML=nameColors.map(([c,n])=>`<button data-color="${c}" style="color:${c}">${n}${profile.ownedNameColors.includes(c)?' ✓':' · '+(c==='#e6ecff'?'Free':'75 🪙')}</button>`).join('');
+  $p('sw-profile-fonts').innerHTML=nameFonts.map(([id,n])=>`<button data-namefont="${id}">${n}${profile.ownedNameFonts.includes(id)?' ✓':' · 100 🪙'}</button>`).join('');
+  $p('sw-profile-borders').innerHTML=profileBorders.map(x=>`<button data-border="${x.id}">${x.name}${profile.ownedBorders.includes(x.id)?' ✓':' · '+x.price+' 🪙'}</button>`).join('');
+  $p('sw-profile-avatars').querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{profile.avatar=b.dataset.avatar;draw()});
+  $p('sw-profile-colors').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{let c=b.dataset.color;if(!profile.ownedNameColors.includes(c)){if(s.coins<75){toast('You need 75 coins.');return}s.coins-=75;profile.ownedNameColors.push(c)}profile.nameColor=c;save();update();draw()});
+  $p('sw-profile-fonts').querySelectorAll('[data-namefont]').forEach(b=>b.onclick=()=>{let f=b.dataset.namefont;if(!profile.ownedNameFonts.includes(f)){if(s.coins<100){toast('You need 100 coins.');return}s.coins-=100;profile.ownedNameFonts.push(f)}profile.nameFont=f;save();update();draw()});
+  $p('sw-profile-borders').querySelectorAll('[data-border]').forEach(b=>b.onclick=()=>{let id=b.dataset.border,x=profileBorders.find(y=>y.id===id);if(!profile.ownedBorders.includes(id)){if(s.coins<x.price){toast('You need '+x.price+' coins.');return}s.coins-=x.price;profile.ownedBorders.push(id)}profile.border=id;save();update();draw()});
+ }
+ open.onclick=()=>{modal.classList.add('open');draw()};$p('sw-profile-close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+ const nameInput=$p('sw-profile-name');
+ const commitName=()=>{const clean=nameInput.value.trim().slice(0,20);profile.name=clean||'Student';saveProfile();$p('sw-profile-name-preview').textContent=profile.name;$p('sw-profile-name-preview').style.color=profile.nameColor;};
+ nameInput.addEventListener('input',()=>{profile.name=nameInput.value.slice(0,20);$p('sw-profile-name-preview').textContent=profile.name||'Student';$p('sw-profile-name-preview').style.color=profile.nameColor;saveProfile();});
+ nameInput.addEventListener('change',commitName);
+ nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitName();nameInput.blur();toast('Profile name saved!')}});
+ $p('sw-profile-save').onclick=()=>{commitName();toast('Profile saved!')};
+}
+
+
+/* StudyWise milestone rewards + animated avatar wardrobe (v1) */
+const swAvatarItems=[
+ {id:'outfit-default',name:'Everyday Outfit',type:'outfit',price:0,color:'#4b8bd8',shape:'top',free:true,desc:'A simple everyday look.'},
+ {id:'outfit-netwise',name:'NETWISE Graduate Outfit',type:'outfit',color:'#2477a8',shape:'tech',earned:true,desc:'A smart blue technical jacket.'},
+ {id:'outfit-compwise',name:'COMPWISE Technician Outfit',type:'outfit',color:'#66758b',shape:'work',earned:true,desc:'A practical workshop jacket.'},
+ {id:'outfit-webwise',name:'WEBWISE Creator Outfit',type:'outfit',color:'#a45acb',shape:'creator',earned:true,desc:'A creative purple hoodie.'},
+ {id:'outfit-pywise',name:'PYWISE Coder Outfit',type:'outfit',color:'#397c62',shape:'coder',earned:true,desc:'A green coder hoodie.'},
+ {id:'outfit-islamwise',name:'IslamWise Modest Outfit',type:'outfit',color:'#27846c',shape:'islam-robe',earned:true,desc:'A modest long robe in deep green.'},
+ {id:'hat-kufi',name:'IslamWise Kufi',type:'hat',hatStyle:'kufi',color:'#e8e0c9',earned:true,desc:'A simple cream kufi cap.'},
+ {id:'hat-cap',name:'Street Cap',type:'hat',hatStyle:'cap',emoji:'🧢',color:'#4d79d8',price:90,desc:'A casual everyday cap.'},
+ {id:'hat-kurdish',name:'Kurdish Traditional Wrap',type:'hat',hatStyle:'kurdish-wrap',color:'#d8b36a',price:0,free:true,desc:'A traditional patterned Kurdish headwrap.'},
+ {id:'hat-kurdish-women',name:'Kurdish Women’s Headscarf',type:'hat',hatStyle:'kurdish-scarf',color:'#b83c55',price:0,free:true,desc:'A traditional flowing headscarf accessory.'},
+ {id:'hat-crown',name:'Golden Crown',type:'hat',hatStyle:'crown',emoji:'👑',color:'#e5b83e',price:250,desc:'A golden level-up crown.'},
+ {id:'outfit-kurdish-male-green',name:'جلی کوردی · Men · Green',type:'outfit',color:'#176b43',shape:'kurdish-male',price:0,free:true,gender:'male',category:'kurdish',desc:'Green شەڵ و شەپک with a patterned sash and traditional vest.'},
+ {id:'outfit-kurdish-male-blue',name:'جلی کوردی · Men · Blue',type:'outfit',color:'#245c9b',shape:'kurdish-male',price:0,free:true,gender:'male',category:'kurdish',desc:'Blue شەڵ و شەپک, a fitted vest and woven waist sash.'},
+ {id:'outfit-kurdish-male-burgundy',name:'جلی کوردی · Men · Burgundy',type:'outfit',color:'#78364c',shape:'kurdish-male',price:0,free:true,gender:'male',category:'kurdish',desc:'Burgundy traditional outfit with gold-toned details.'},
+ {id:'outfit-kurdish-male-charcoal',name:'جلی کوردی · Men · Charcoal',type:'outfit',color:'#424b56',shape:'kurdish-male',price:0,free:true,gender:'male',category:'kurdish',desc:'Charcoal traditional outfit with a contrasting sash.'},
+ {id:'outfit-kurdish-female-red',name:'جلی کوردی · Women · Red',type:'outfit',color:'#a92f4d',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A flowing red Kurdish dress with decorative gold trim.'},
+ {id:'outfit-kurdish-female-green',name:'جلی کوردی · Women · Green',type:'outfit',color:'#20734f',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A flowing green Kurdish dress with a woven sash.'},
+ {id:'outfit-kurdish-female-blue',name:'جلی کوردی · Women · Blue',type:'outfit',color:'#355d9d',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A royal-blue Kurdish dress with patterned borders.'},
+ {id:'outfit-kurdish-female-purple',name:'جلی کوردی · Women · Purple',type:'outfit',color:'#70458e',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A purple traditional dress with gold accents.'},
+ {id:'outfit-kurdish-female-teal',name:'جلی کوردی · Women · Teal',type:'outfit',color:'#16847e',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A teal flowing dress with a bright waist sash.'},
+ {id:'outfit-kurdish-female-gold',name:'جلی کوردی · Women · Gold',type:'outfit',color:'#aa792c',shape:'kurdish-female',price:0,free:true,gender:'female',category:'kurdish',desc:'A warm gold traditional dress with rich trim.'},
+ {id:'outfit-level8',name:'Level 8 Elite Outfit',type:'outfit',color:'#8255c9',shape:'elite',earned:true,desc:'An exclusive purple level reward.'},
+ {id:'hat-level5',name:'Level 5 Star Hat',type:'hat',hatStyle:'star',emoji:'🌟',color:'#f1c84c',earned:true,desc:'A starry reward for reaching level 5.'}
+];
+profile.ownedAvatarItems=Array.isArray(profile.ownedAvatarItems)?profile.ownedAvatarItems:['outfit-default'];
+if(!profile.ownedAvatarItems.includes('outfit-default'))profile.ownedAvatarItems.push('outfit-default');
+profile.avatarGender=profile.avatarGender||'male';
+profile.avatarSkin=profile.avatarSkin||'#d9a078';
+profile.avatarHairColor=profile.avatarHairColor||'#38251e';
+profile.avatarHairStyle=profile.avatarHairStyle||'classic';
+profile.avatarEyes=profile.avatarEyes||'warm';
+profile.avatarExpression=profile.avatarExpression||'smile';
+profile.avatarOutfit=profile.avatarOutfit||'outfit-default';
+profile.avatarHat=profile.avatarHat||'none';
+profile.achievements=Array.isArray(profile.achievements)?profile.achievements:[];
+const swLevelRewards={
+ 2:{kind:'coins',amount:250,label:'250 coins'},
+ 3:{kind:'border',id:'level3',label:'Level 3 profile border'},
+ 4:{kind:'coins',amount:300,label:'300 coins'},
+ 5:{kind:'item',id:'hat-level5',label:'Star Hat'},
+ 6:{kind:'coins',amount:350,label:'350 coins'},
+ 7:{kind:'item',id:'hat-kurdish',label:'Kurdish Traditional Hat'},
+ 8:{kind:'item',id:'outfit-level8',label:'Elite Outfit'},
+ 10:{kind:'border',id:'gold',label:'Golden profile border'}
+};
+if(!profileBorders.some(x=>x.id==='level3'))profileBorders.push({id:'level3',name:'Level 3 — Rising Star',price:0,css:'3px solid #68d9ff'});
+function swGrantAvatarItem(id){if(!profile.ownedAvatarItems.includes(id)){profile.ownedAvatarItems.push(id);return true}return false}
+// Kurdish traditional clothing is free for every StudyWise student.
+swAvatarItems.filter(x=>x.free).forEach(x=>{if(!profile.ownedAvatarItems.includes(x.id))profile.ownedAvatarItems.push(x.id)});
+function ensureLevelRewards(){
+ const level=xpLevel();let changed=false;
+ for(let n=2;n<=level;n++){
+  const r=swLevelRewards[n],key='milestone:level:'+n;
+  if(!r||(s.claimed||[]).includes(key))continue;
+  s.claimed.push(key);changed=true;
+  if(r.kind==='coins'){s.coins=(s.coins||0)+r.amount;s.earned=(s.earned||0)+r.amount}
+  if(r.kind==='item')swGrantAvatarItem(r.id);
+  if(r.kind==='border'&&!profile.ownedBorders.includes(r.id))profile.ownedBorders.push(r.id);
+  if(r.kind==='border'&&r.id==='level3')profile.border='level3';
+ }
+ if(changed){save();saveProfile();toast('🎉 Level rewards unlocked!')}
+}
+function swChapterCount(course){return (s.claimed||[]).filter(k=>k.startsWith('chapter:'+course+':')).length}
+function checkCourseUnlocks(){
+ const courses=[
+  ['netwise',5,['outfit-netwise'],'netwise-graduate'],
+  ['compwise',5,['outfit-compwise'],'compwise-graduate'],
+  ['webwise',6,['outfit-webwise'],'webwise-graduate'],
+  ['pywise',4,['outfit-pywise'],'pywise-graduate'],
+  ['islamwise',7,['outfit-islamwise','hat-kufi'],'islamwise-graduate']
+ ];let changed=false;
+ courses.forEach(([course,total,items,achievement])=>{if(swChapterCount(course)>=total){
+  items.forEach(id=>{if(swGrantAvatarItem(id))changed=true});
+  if(!profile.achievements.includes(achievement)){profile.achievements.push(achievement);changed=true}
+ }});
+ if(changed)saveProfile();
+}
+function swAvatarArtFor(outfitId,gender){
+ const art={
+  'outfit-kurdish-male-green':'male-green.png',
+  'outfit-kurdish-male-blue':'male-blue.png',
+  'outfit-kurdish-male-burgundy':'male-burgundy.png',
+  'outfit-kurdish-female-red':'female-red.png',
+  'outfit-kurdish-female-green':'female-green.png',
+  'outfit-kurdish-female-blue':'female-blue.png',
+  'outfit-kurdish-female-purple':'female-purple.png'
+ };
+ if(outfitId==='outfit-kurdish-male-charcoal')return 'male-brown.png';
+ return art[outfitId]||'';
+}
+function swWardrobePreview(item,gender){
+ const art=item.type==='outfit'?swAvatarArtFor(item.id,gender):'';
+ if(art)return `<div class="sw-avatar-mini sw-avatar-art-mini"><img src="assets/avatars/${art}" alt="${item.name}" loading="lazy"></div>`;
+ return `<div class="sw-avatar-mini"><div class="sw-avatar-stage sw-avatar-small sw-gender-${gender}"><div class="sw-avatar-shadow"></div><div class="sw-avatar-hair"></div><div class="sw-avatar-head"><span>•ᴗ•</span></div>${item.type==='hat'?`<div class="sw-avatar-hat sw-hat-${item.hatStyle||'cap'}" style="--sw-hat:${item.color||'#d8b36a'}"></div>`:''}<div class="sw-avatar-body sw-shape-${item.type==='outfit'?(item.shape||'top'):'top'}" style="--sw-outfit:${item.color||'#4b8bd8'}"><i class="sw-garment-collar"></i><i class="sw-garment-sash"></i><i class="sw-garment-trim"></i><i class="sw-garment-buttons"></i><i class="sw-garment-pattern"></i></div><div class="sw-avatar-leg sw-leg-left"></div><div class="sw-avatar-leg sw-leg-right"></div></div></div>`;
+}
+function swAvatarMarkup(size='normal'){
+ const outfit=swAvatarItems.find(x=>x.id===profile.avatarOutfit)||swAvatarItems[0];
+ const hat=swAvatarItems.find(x=>x.id===profile.avatarHat);
+ const gender=profile.avatarGender==='female'?'female':'male';
+ const illustrated=swAvatarArtFor(outfit.id,gender);
+ if(illustrated)return `<div class="sw-avatar-stage sw-avatar-illustrated ${size==='small'?'sw-avatar-small':''}" aria-label="Illustrated custom avatar"><img src="assets/avatars/${illustrated}" alt="${outfit.name}" /></div>`;
+ const hairStyle=profile.avatarHairStyle||'classic';
+ const eyes=profile.avatarEyes||'warm';
+ const expression=profile.avatarExpression||'smile';
+ return `<div class="sw-avatar-stage ${size==='small'?'sw-avatar-small':''} sw-gender-${gender} sw-hair-${hairStyle} sw-eyes-${eyes} sw-expression-${expression}" aria-label="Custom student avatar">
+  <div class="sw-avatar-shadow"></div>
+  <div class="sw-avatar-hair" style="--sw-hair:${profile.avatarHairColor||'#38251e'}"></div>
+  <div class="sw-avatar-head" style="--sw-skin:${profile.avatarSkin||'#d9a078'}">
+   <span class="sw-avatar-eye sw-eye-left"></span><span class="sw-avatar-eye sw-eye-right"></span>
+   <span class="sw-avatar-brow sw-brow-left"></span><span class="sw-avatar-brow sw-brow-right"></span>
+   <span class="sw-avatar-nose"></span><span class="sw-avatar-mouth"></span>
+   <span class="sw-avatar-cheek sw-cheek-left"></span><span class="sw-avatar-cheek sw-cheek-right"></span>
+  </div>
+  ${hat?`<div class="sw-avatar-hat sw-hat-${hat.hatStyle||'cap'}" style="--sw-hat:${hat.color||'#d8b36a'}"></div>`:''}
+  <div class="sw-avatar-neck" style="--sw-skin:${profile.avatarSkin||'#d9a078'}"></div>
+  <div class="sw-avatar-body sw-shape-${outfit.shape||'top'}" style="--sw-outfit:${outfit.color||'#4b8bd8'}"><i class="sw-garment-collar"></i><i class="sw-garment-sash"></i><i class="sw-garment-trim"></i><i class="sw-garment-buttons"></i><i class="sw-garment-pattern"></i><i class="sw-garment-embroidery"></i><i class="sw-garment-folds"></i></div>
+  <div class="sw-avatar-arm sw-arm-left" style="--sw-skin:${profile.avatarSkin||'#d9a078'}"></div><div class="sw-avatar-arm sw-arm-right" style="--sw-skin:${profile.avatarSkin||'#d9a078'}"></div>
+  <div class="sw-avatar-leg sw-leg-left"></div><div class="sw-avatar-leg sw-leg-right"></div>
+ </div>`;
+}
+function swAvatarCSS(){if(document.getElementById('sw-avatar-style'))return;const st=document.createElement('style');st.id='sw-avatar-style';st.textContent=`
+ .sw-avatar-illustrated{display:flex;align-items:flex-end;justify-content:center;overflow:visible;filter:drop-shadow(0 5px 5px #0002)}
+ .sw-avatar-illustrated img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;max-width:100%;max-height:100%}
+ .sw-avatar-art-mini{height:118px;min-width:76px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:10px;background:linear-gradient(160deg,#f2edff,#e8defc)}
+ .sw-avatar-art-mini img{display:block;height:112px;width:100%;object-fit:contain;object-position:center bottom}
+  .sw-avatar-stage{position:relative;width:132px;height:158px;flex:none;display:inline-block;animation:swAvatarFloat 2.8s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 5px 5px #0002)}
+ .sw-avatar-small{width:72px;height:88px;transform:scale(.68);transform-origin:top left;margin-right:-22px;margin-bottom:-38px}
+ @keyframes swAvatarFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+ .sw-avatar-shadow{position:absolute;bottom:2px;left:31px;width:70px;height:10px;border-radius:50%;background:#0004}
+ .sw-avatar-head{position:absolute;z-index:4;top:17px;left:44px;width:44px;height:45px;border-radius:48% 48% 45% 45%;background:#d9a078;border:2px solid #744c3b;display:grid;place-items:center;color:#34251e;font-weight:900;font-size:15px}
+ .sw-avatar-hair{position:absolute;z-index:5;top:12px;left:42px;width:48px;height:21px;border-radius:50% 50% 25% 25%;background:#38251e}
+ .sw-gender-female .sw-avatar-hair{top:9px;left:37px;width:58px;height:57px;border-radius:48% 48% 38% 38%;background:#38251e;z-index:3}
+ .sw-gender-female .sw-avatar-head{z-index:4;top:18px;left:44px}
+ .sw-avatar-hat{position:absolute;z-index:7;top:0;left:40px;width:54px;height:25px;display:grid;place-items:center;font-size:17px;line-height:1}
+ .sw-hat-cap{border-radius:22px 22px 8px 8px;background:var(--sw-hat);border:2px solid #493b36}.sw-hat-cap:after{content:'';position:absolute;bottom:-4px;left:-7px;width:63px;height:7px;border-radius:50%;background:var(--sw-hat);border:1px solid #493b36}
+ .sw-hat-kufi{top:4px;height:23px;width:46px;left:44px;border-radius:12px 12px 5px 5px;background:repeating-linear-gradient(135deg,#f3eee0 0 4px,#d9d0bd 4px 6px);border:2px solid #8e8068}
+ .sw-hat-kufi:after{content:'';position:absolute;bottom:-3px;left:-3px;right:-3px;height:5px;background:#287452;border-radius:4px}
+ .sw-hat-kurdish-wrap{top:1px;left:34px;width:65px;height:24px;border-radius:55% 45% 35% 35%;background:repeating-linear-gradient(135deg,#a52e42 0 5px,#f1e1c5 5px 8px,#28734e 8px 11px);border:2px solid #643d34;transform:rotate(-5deg)}
+ .sw-hat-kurdish-wrap:before{content:'';position:absolute;top:4px;left:8px;width:46px;height:8px;border-top:2px solid #e7c77c;border-bottom:2px solid #e7c77c;transform:rotate(3deg)}
+ .sw-hat-kurdish-scarf{top:4px;left:33px;width:65px;height:35px;border-radius:50% 50% 38% 38%;background:linear-gradient(135deg,#8b263d,#c64b5b 55%,#e3b9a5);border:2px solid #633747;z-index:3}
+ .sw-hat-kurdish-scarf:after{content:'';position:absolute;right:-7px;top:15px;width:17px;height:39px;background:linear-gradient(90deg,#a8324d,#e1b1a0);border:1px solid #633747;border-radius:3px 3px 12px 12px;transform:rotate(-12deg)}
+ .sw-hat-star{background:transparent;font-size:25px}.sw-hat-crown{background:transparent;font-size:27px}
+ .sw-avatar-body{position:absolute;z-index:4;top:63px;left:38px;width:56px;height:51px;background:var(--sw-outfit);border:2px solid #26364a;border-radius:13px 13px 8px 8px;overflow:hidden}
+ .sw-garment-collar,.sw-garment-sash,.sw-garment-trim,.sw-garment-buttons,.sw-garment-pattern{display:none;position:absolute;pointer-events:none}
+ .sw-shape-coat,.sw-shape-work{border-radius:10px 10px 5px 5px;background:linear-gradient(90deg,var(--sw-outfit) 0 43%,#dce5ed 44% 56%,var(--sw-outfit) 57%)}
+ .sw-shape-islam-robe{height:70px;top:60px;width:60px;left:36px;border-radius:12px 12px 18px 18px;background:linear-gradient(90deg,#1b6b55,var(--sw-outfit) 50%,#1b6b55)}
+ .sw-shape-islam-robe .sw-garment-trim{display:block;inset:0 5px;border-left:2px solid #d7bd79;border-right:2px solid #d7bd79}
+ .sw-shape-islam-robe .sw-garment-collar{display:block;top:0;left:19px;width:14px;height:17px;border:2px solid #d7bd79;border-top:0;border-radius:0 0 8px 8px}
+ .sw-shape-kurdish-male{height:57px;top:61px;left:34px;width:64px;border:2px solid #26364a;border-radius:13px 13px 8px 8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sw-outfit),#000 15%),var(--sw-outfit) 23% 77%,color-mix(in srgb,var(--sw-outfit),#000 15%))}
+ .sw-shape-kurdish-male .sw-garment-collar{display:block;top:0;left:20px;width:20px;height:13px;border-left:3px solid #e4c77f;border-right:3px solid #e4c77f;border-bottom:3px solid #e4c77f;clip-path:polygon(0 0,100% 0,50% 100%)}
+ .sw-shape-kurdish-male .sw-garment-sash{display:block;top:37px;left:-1px;width:64px;height:9px;background:repeating-linear-gradient(90deg,#b68a4b 0 4px,#e8d49b 4px 6px,#704b35 6px 9px);border-top:1px solid #f4dfa0;border-bottom:1px solid #6c482f;transform:rotate(-2deg)}
+ .sw-shape-kurdish-male .sw-garment-trim{display:block;top:10px;left:8px;width:46px;height:26px;border-left:2px solid #d9b86d;border-right:2px solid #d9b86d;border-bottom:1px solid #d9b86d;opacity:.9}
+ .sw-shape-kurdish-male .sw-garment-buttons{display:block;top:13px;left:30px;width:4px;height:23px;background:radial-gradient(circle,#f4d88e 1.5px,transparent 2px) 0 0/4px 8px}
+ .sw-shape-kurdish-female{height:80px;top:58px;left:25px;width:82px;clip-path:polygon(30% 0,70% 0,78% 20%,100% 100%,0 100%,22% 20%);border:0;border-radius:13px 13px 10px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--sw-outfit),#000 12%),var(--sw-outfit) 25% 75%,color-mix(in srgb,var(--sw-outfit),#000 12%));overflow:visible}
+ .sw-shape-kurdish-female .sw-garment-collar{display:block;top:0;left:29px;width:22px;height:16px;border:2px solid #e5c77d;border-top:0;border-radius:0 0 12px 12px}
+ .sw-shape-kurdish-female .sw-garment-sash{display:block;top:36px;left:4px;width:74px;height:9px;background:repeating-linear-gradient(90deg,#d6b56e 0 5px,#f3e1a8 5px 7px,#8e633d 7px 10px);border-top:1px solid #fff0bc;border-bottom:1px solid #805c3b;transform:rotate(-1deg)}
+ .sw-shape-kurdish-female .sw-garment-trim{display:block;left:3px;right:3px;bottom:0;height:20px;border-bottom:3px double #e7c87c;background:repeating-linear-gradient(90deg,transparent 0 7px,#e7c87c 7px 9px,transparent 9px 14px);opacity:.9}
+ .sw-shape-kurdish-female .sw-garment-pattern{display:block;top:18px;left:15px;width:52px;height:12px;background:radial-gradient(circle,#f0d58d 1.5px,transparent 2px) 0 0/9px 8px;opacity:.9}
+ .sw-shape-tech .sw-garment-trim,.sw-shape-work .sw-garment-trim,.sw-shape-creator .sw-garment-trim,.sw-shape-coder .sw-garment-trim,.sw-shape-elite .sw-garment-trim{display:block;inset:5px;border:1px solid #ffffff66;border-radius:8px}
+ .sw-shape-tech .sw-garment-buttons,.sw-shape-work .sw-garment-buttons{display:block;top:12px;left:27px;width:3px;height:26px;background:radial-gradient(circle,#e8eef6 1px,transparent 2px) 0 0/3px 7px}
+ .sw-shape-creator .sw-garment-collar,.sw-shape-coder .sw-garment-collar{display:block;top:-1px;left:17px;width:20px;height:12px;border:2px solid #d8d4e5;border-top:0;border-radius:0 0 10px 10px}
+ .sw-avatar-arm{position:absolute;z-index:3;top:69px;width:15px;height:43px;border-radius:9px;background:#d9a078;border:1px solid #744c3b}
+ .sw-arm-left{left:27px;transform:rotate(9deg)}.sw-arm-right{right:27px;transform:rotate(-9deg)}
+ .sw-avatar-leg{position:absolute;z-index:2;top:111px;width:17px;height:33px;border-radius:6px;background:#293d59}
+ .sw-leg-left{left:47px}.sw-leg-right{right:47px}
+ .sw-gender-male .sw-shape-kurdish-male~.sw-leg-left,.sw-gender-male .sw-shape-kurdish-male~.sw-leg-right{top:112px;width:23px;height:31px;background:linear-gradient(90deg,#b8b4ac,#e5e0d5,#aaa59c);border:1px solid #746f68;border-radius:8px 8px 12px 12px}
+ .sw-gender-male .sw-shape-kurdish-male~.sw-leg-left{left:43px}.sw-gender-male .sw-shape-kurdish-male~.sw-leg-right{right:43px}
+ .sw-gender-female .sw-shape-kurdish-female~.sw-leg-left,.sw-gender-female .sw-shape-kurdish-female~.sw-leg-right{top:132px;height:12px;background:#3d3040}
+ .sw-avatar-small .sw-avatar-shadow{bottom:2px}.sw-avatar-small .sw-avatar-head{top:17px}
+ .sw-avatar-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.sw-avatar-controls button{margin:0!important}
+ .sw-avatar-shop-card{display:flex;align-items:center;gap:10px;min-height:145px}.sw-avatar-mini{width:72px;height:100px;overflow:hidden;flex:none;position:relative}.sw-avatar-shop-card small{display:block;line-height:1.4;margin:4px 0}.sw-avatar-shop-card strong{display:block}.sw-avatar-shop-card button{margin-top:6px}
+ 
+ .sw-avatar-head{background:var(--sw-skin,#d9a078)!important;overflow:visible}
+ .sw-avatar-eye{position:absolute;top:18px;width:5px;height:6px;border-radius:50%;background:#28242a;box-shadow:0 1px 0 #fff7}
+ .sw-eye-left{left:10px}.sw-eye-right{right:10px}
+ .sw-avatar-brow{position:absolute;top:12px;width:9px;height:3px;border-top:2px solid #493126;border-radius:50%}
+ .sw-brow-left{left:8px}.sw-brow-right{right:8px}
+ .sw-avatar-nose{position:absolute;top:24px;left:19px;width:5px;height:5px;border-right:1px solid #9c634e;border-bottom:1px solid #9c634e;transform:rotate(35deg)}
+ .sw-avatar-mouth{position:absolute;top:30px;left:15px;width:13px;height:6px;border-bottom:2px solid #8f4050;border-radius:0 0 12px 12px}
+ .sw-expression-neutral .sw-avatar-mouth{height:1px;top:32px;border-radius:0}
+ .sw-expression-happy .sw-avatar-mouth{height:7px;top:29px;border-bottom-width:2px}
+ .sw-expression-calm .sw-avatar-mouth{height:1px;top:32px;border-bottom-color:#764b40}
+ .sw-eyes-soft .sw-avatar-eye{height:3px;top:20px;border-radius:50% 50% 2px 2px}
+ .sw-eyes-bright .sw-avatar-eye{width:6px;height:7px;top:17px}
+ .sw-avatar-cheek{position:absolute;top:27px;width:7px;height:4px;border-radius:50%;background:#d66f73;opacity:.24}
+ .sw-cheek-left{left:3px}.sw-cheek-right{right:3px}
+ .sw-avatar-neck{position:absolute;z-index:3;top:56px;left:54px;width:23px;height:15px;background:var(--sw-skin);border:1px solid #744c3b;border-radius:5px}
+ .sw-avatar-hair{background:var(--sw-hair,#38251e)!important}
+ .sw-hair-short .sw-avatar-hair{height:15px;top:12px;left:43px;width:46px;border-radius:55% 55% 22% 22%}
+ .sw-hair-curly .sw-avatar-hair{top:8px;left:39px;width:54px;height:29px;border-radius:48%;background:radial-gradient(circle at 5px 8px,var(--sw-hair) 0 7px,transparent 8px) 0 0/13px 12px!important}
+ .sw-hair-long .sw-avatar-hair{top:8px;left:36px;width:60px;height:75px;border-radius:48% 48% 30% 30%;z-index:3}
+ .sw-hair-ponytail .sw-avatar-hair{top:10px;left:38px;width:55px;height:27px;border-radius:50% 50% 28% 28%}
+ .sw-hair-ponytail:after{content:'';position:absolute;top:24px;right:29px;width:17px;height:48px;background:var(--sw-hair);border-radius:8px 8px 15px 15px;transform:rotate(-8deg)}
+ .sw-hair-bun .sw-avatar-hair{top:8px;left:41px;width:48px;height:23px;border-radius:50%}
+ .sw-hair-bun:after{content:'';position:absolute;top:0;left:58px;width:18px;height:18px;border-radius:50%;background:var(--sw-hair);border:2px solid #251c1a}
+ .sw-gender-female.sw-hair-classic .sw-avatar-hair{top:9px;left:37px;width:58px;height:57px;border-radius:48% 48% 38% 38%;z-index:3}
+ .sw-hat-kurdish-wrap{background:repeating-linear-gradient(135deg,#9b293c 0 4px,#e5d1a2 4px 6px,#276b4c 6px 9px)!important;box-shadow:inset 0 0 0 3px #6f2637,0 2px 4px #0004}
+ .sw-hat-kurdish-wrap:after{content:'';position:absolute;left:14px;top:5px;width:34px;height:10px;border-top:2px solid #e7c77c;border-bottom:2px solid #e7c77c;transform:rotate(-4deg)}
+ .sw-hat-kurdish-scarf{background:linear-gradient(135deg,#263e73,#b92f4e 55%,#e7d2ae)!important;box-shadow:inset 0 0 0 3px #e2c98a}
+ .sw-shape-kurdish-male{box-shadow:inset 5px 0 #ffffff16,inset -5px 0 #0002,0 3px 4px #0003}
+ .sw-shape-kurdish-male .sw-garment-embroidery{display:block;position:absolute;left:7px;right:7px;top:17px;height:14px;border-top:2px dotted #e7cb84;border-bottom:2px dotted #e7cb84;background:repeating-linear-gradient(135deg,transparent 0 5px,#e9ce8b 5px 7px,transparent 7px 12px)}
+ .sw-shape-kurdish-male .sw-garment-folds{display:block;position:absolute;bottom:0;left:8px;right:8px;height:9px;background:repeating-linear-gradient(90deg,#ffffff18 0 3px,transparent 3px 8px)}
+ .sw-shape-kurdish-female{box-shadow:inset 8px 0 #ffffff12,inset -8px 0 #0002,0 3px 4px #0003}
+ .sw-shape-kurdish-female .sw-garment-embroidery{display:block;position:absolute;top:7px;left:13px;right:13px;height:19px;border-top:2px solid #e8cb86;border-bottom:2px solid #e8cb86;background:repeating-linear-gradient(45deg,transparent 0 5px,#e8cb86 5px 7px,transparent 7px 12px)}
+ .sw-shape-kurdish-female .sw-garment-folds{display:block;position:absolute;left:12px;right:12px;bottom:4px;height:28px;background:repeating-linear-gradient(90deg,transparent 0 8px,#ffffff20 8px 10px,transparent 10px 17px)}
+ .sw-shape-islam-robe{box-shadow:inset 7px 0 #ffffff12,inset -7px 0 #0002,0 3px 4px #0003}
+ .sw-avatar-controls button{font-size:13px}
+ .sw-avatar-customizer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+ .sw-avatar-customizer label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--sw-muted);font-weight:700}
+ .sw-avatar-customizer select{width:100%;background:var(--sw-bg);color:var(--sw-text);border:1px solid var(--sw-border);border-radius:10px;padding:9px}
+ .sw-achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+ .sw-achievement-card{padding:10px;border:1px solid var(--sw-border);border-radius:12px;background:var(--sw-bg)}
+ .sw-achievement-card.unlocked{border-color:#d8b66b;background:linear-gradient(145deg,#d8b66b18,transparent)}
+ .sw-achievement-card strong,.sw-achievement-card small{display:block}
+ .sw-achievement-card small{margin-top:4px;color:var(--sw-muted);line-height:1.35}
+ @media(max-width:520px){.sw-avatar-customizer{grid-template-columns:1fr 1fr}}
+ `;document.head.appendChild(st)}
+function swBuyOrEquipAvatar(id){const item=swAvatarItems.find(x=>x.id===id);if(!item)return;if(item.gender&&item.gender!==profile.avatarGender){toast('Switch to the matching character style to equip this outfit.');return}const owned=profile.ownedAvatarItems.includes(id);
+ if(!owned){if(item.earned){toast('Complete the related course or level to unlock this.');return}if(s.coins<(item.price||0)){toast('You need '+item.price+' coins.');return}s.coins-=item.price;swGrantAvatarItem(id);save();toast('Unlocked '+item.name+'!')}
+ if(item.type==='outfit')profile.avatarOutfit=id;else profile.avatarHat=id;saveProfile();update();}
+function swSetGender(g){profile.avatarGender=g;saveProfile();}
+function swDrawWardrobe(container,filter){
+ const items=swAvatarItems.filter(x=>!filter||filter==='all'||(filter==='kurdish'?x.category==='kurdish'||x.id.startsWith('hat-kurdish'):filter==='islamic'?x.id==='outfit-islamwise'||x.id==='hat-kufi':filter==='hats'?x.type==='hat':filter==='outfits'?x.type==='outfit':x.type===filter));
+ container.innerHTML=`<div class="sw-avatar-controls" style="margin-bottom:12px"><button data-wardrobe="all">All items</button><button data-wardrobe="kurdish">Kurdish clothing</button><button data-wardrobe="islamic">Islamic clothing</button><button data-wardrobe="outfits">Outfits</button><button data-wardrobe="hats">Hats</button></div><div class="sw-grid">${items.map(x=>{const owned=profile.ownedAvatarItems.includes(x.id),equipped=x.type==='outfit'?profile.avatarOutfit===x.id:profile.avatarHat===x.id;const canBuy=!x.earned&&!owned;const itemGender=x.gender||profile.avatarGender;return `<article class="sw-item sw-avatar-shop-card">${swWardrobePreview(x,itemGender)}<div style="min-width:0;flex:1"><strong>${x.name}</strong><small>${x.desc||''}</small><small>${equipped?'Equipped':owned?'Owned':x.earned?'Course / level reward':x.free?'Free for everyone':x.price+' coins'}</small><button data-avatar-item="${x.id}" ${equipped?'disabled':''}>${equipped?'✓ Equipped':owned?'Equip':canBuy?'Buy · '+(x.price||0)+' 🪙':'Locked'}</button></div></article>`}).join('')}</div>`;
+ container.querySelectorAll('[data-wardrobe]').forEach(b=>b.onclick=()=>swDrawWardrobe(container,b.dataset.wardrobe));
+ container.querySelectorAll('[data-avatar-item]').forEach(b=>b.onclick=()=>{swBuyOrEquipAvatar(b.dataset.avatarItem);swDrawWardrobe(container,filter)});
+}
+function swInstallNewUI(){
+ swAvatarCSS();
+ render=function(){const root=$('sw-content');if(!root)return;
+  if(tab==='rewards'){root.innerHTML='<div class="sw-grid">'+[['📘','Correct answer','+5 coins'],['🧠','Finish a quiz','+10 coins'],['💯','Perfect quiz','+20 bonus coins'],['🏁','Complete a chapter','+30 coins']].map(x=>`<article class="sw-item"><div style="font-size:26px">${x[0]}</div><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join('')+'</div><p style="color:var(--sw-muted)">Level milestones now give permanent rewards. Each activity reward can only be claimed once.</p>';return}
+  if(tab==='avatar'){root.innerHTML='<p style="color:var(--sw-muted)">Buy hats and outfits with coins, or earn special clothes by completing a subject.</p><div id="sw-avatar-shop-grid" class="sw-grid"></div>';swDrawWardrobe($('sw-avatar-shop-grid'));return}
+  let list=tab==='themes'?raw:fonts,owned=tab==='themes'?s.ownedThemes:s.ownedFonts,current=tab==='themes'?s.theme:s.font;
+  root.innerHTML='<div class="sw-grid">'+list.map(x=>{let has=owned.includes(x.id),eq=current===x.id,preview=tab==='themes'?`<div class="sw-swatch" style="background:linear-gradient(120deg,${x.a},${x.b})"></div>`:`<div class="sw-font-preview" style="font-family:${x.stack}"><span class="sw-font-glyph">Aa Bb 123</span><span class="sw-font-caption">StudyWise · Learn boldly</span></div>`;return `<article class="sw-item">${preview}<strong>${x.name}</strong><small>${eq?'Currently equipped':has?'Owned':x.price+' coins'}</small><button data-item="${x.id}" ${eq?'disabled':''}>${eq?'✓ Equipped':has?'Equip':'Unlock · '+x.price+' coins'}</button></article>`}).join('')+'</div>';
+  root.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{let x=list.find(y=>y.id===b.dataset.item),own=tab==='themes'?s.ownedThemes:s.ownedFonts;if(!own.includes(x.id)){if(s.coins<x.price){toast('You need '+(x.price-s.coins)+' more coins.');return}s.coins-=x.price;own.push(x.id);toast('Unlocked '+x.name+'!')}if(tab==='themes')s.theme=x.id;else s.font=x.id;save();update();render()});
+ };
+ profileUI=function(){
+  profileCSS();swAvatarCSS();if(document.getElementById('sw-profile-open'))return;
+  const open=document.createElement('button');open.id='sw-profile-open';open.textContent='👤 Profile';document.body.appendChild(open);
+  const modal=document.createElement('div');modal.id='sw-profile-modal';modal.innerHTML=`<section class="sw-profile-card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:20px">Student Profile</strong><button id="sw-profile-close">✕</button></div>
+  <div class="sw-profile-head"><div class="sw-profile-avatar" id="sw-profile-avatar"></div><div><div id="sw-profile-name-preview" style="font-size:20px;font-weight:900"></div><div id="sw-profile-level" class="sw-profile-muted"></div><div id="sw-profile-xp" class="sw-profile-muted"></div></div></div>
+  <label>Display name</label><input id="sw-profile-name" maxlength="20" placeholder="Enter your name">
+  <div class="sw-profile-section"><strong>Animated avatar</strong><div id="sw-profile-character" style="display:flex;justify-content:center;padding:12px"></div><div class="sw-profile-muted">Choose your character style, then equip items from your wardrobe or the Avatar Shop.</div><div id="sw-profile-gender" class="sw-avatar-controls"></div>
+  <div class="sw-avatar-customizer">
+   <label>Skin tone<select id="sw-avatar-skin"><option value="#f2c7a5">Light</option><option value="#d9a078">Warm beige</option><option value="#bd805b">Olive tan</option><option value="#965d43">Brown</option><option value="#603b2e">Deep brown</option></select></label>
+   <label>Hair colour<select id="sw-avatar-haircolor"><option value="#38251e">Dark brown</option><option value="#171719">Black</option><option value="#75452c">Chestnut</option><option value="#c49a54">Golden brown</option><option value="#8b8b91">Silver</option><option value="#6b4b9b">Violet</option><option value="#2d7180">Teal</option></select></label>
+   <label>Hairstyle<select id="sw-avatar-hairstyle"><option value="classic">Classic</option><option value="short">Short</option><option value="curly">Curly</option><option value="long">Long</option><option value="ponytail">Ponytail</option><option value="bun">Bun</option></select></label>
+   <label>Eyes<select id="sw-avatar-eyes"><option value="warm">Warm</option><option value="soft">Soft</option><option value="bright">Bright</option></select></label>
+   <label>Expression<select id="sw-avatar-expression"><option value="smile">Smile</option><option value="happy">Happy</option><option value="calm">Calm</option><option value="neutral">Neutral</option></select></label>
+  </div>
+  <div id="sw-profile-wardrobe" class="sw-avatar-controls"></div></div>
+  <div class="sw-profile-section"><strong>Achievements</strong><div id="sw-profile-achievements" class="sw-achievement-grid"></div></div>
+  <div class="sw-profile-section"><strong>Name colour</strong><div id="sw-profile-colors" class="sw-profile-options"></div></div>
+  <div class="sw-profile-section"><strong>Name font</strong><div id="sw-profile-fonts" class="sw-profile-options"></div></div>
+  <div class="sw-profile-section"><strong>Profile borders</strong><div id="sw-profile-borders" class="sw-profile-options"></div></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="sw-profile-save">Save profile</button></div></section>`;document.body.appendChild(modal);
+  const $p=id=>document.getElementById(id);
+  function draw(){
+   const av=$p('sw-profile-avatar');av.innerHTML=swAvatarMarkup('small');av.style.border=profileBorders.find(x=>x.id===profile.border)?.css||'2px solid var(--sw-border)';
+   $p('sw-profile-character').innerHTML=swAvatarMarkup();
+   $p('sw-profile-name-preview').textContent=profile.name;$p('sw-profile-name-preview').style.color=profile.nameColor;const ff=fonts.find(x=>x.id===profile.nameFont);$p('sw-profile-name-preview').style.fontFamily=ff?.stack||'inherit';
+   $p('sw-profile-level').textContent='Level '+xpLevel();$p('sw-profile-xp').textContent=profile.xp+' XP · '+(250-profile.xp%250)+' XP to next level';$p('sw-profile-name').value=profile.name;
+   $p('sw-profile-gender').innerHTML=`<button data-gender="male" ${profile.avatarGender==='male'?'disabled':''}>Male character</button><button data-gender="female" ${profile.avatarGender==='female'?'disabled':''}>Female character</button>`;
+   $p('sw-profile-gender').querySelectorAll('[data-gender]').forEach(b=>b.onclick=()=>{swSetGender(b.dataset.gender);draw()});
+   const customFields=[['sw-avatar-skin','avatarSkin'],['sw-avatar-haircolor','avatarHairColor'],['sw-avatar-hairstyle','avatarHairStyle'],['sw-avatar-eyes','avatarEyes'],['sw-avatar-expression','avatarExpression']];
+   customFields.forEach(([id,key])=>{const el=$p(id);el.value=profile[key]||el.options[0].value;el.onchange=()=>{profile[key]=el.value;saveProfile();draw()}});
+   const owned=swAvatarItems.filter(x=>profile.ownedAvatarItems.includes(x.id));$p('sw-profile-wardrobe').innerHTML=owned.map(x=>`<button data-equip="${x.id}">${x.name}${(x.type==='hat'?profile.avatarHat:profile.avatarOutfit)===x.id?' · Equipped':''}</button>`).join('');
+   $p('sw-profile-wardrobe').querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{swBuyOrEquipAvatar(b.dataset.equip);draw()});
+   const achievementList=[
+    ['netwise-graduate','NETWISE Graduate','Complete all 5 NETWISE chapters.'],
+    ['compwise-graduate','COMPWISE Graduate','Complete all 5 COMPWISE chapters.'],
+    ['webwise-graduate','WEBWISE Graduate','Complete all 6 WEBWISE chapters.'],
+    ['pywise-graduate','PYWISE Graduate','Complete all 4 PYWISE chapters.'],
+    ['islamwise-graduate','IslamWise Graduate','Complete all 7 IslamWise lessons.']
+   ];
+   $p('sw-profile-achievements').innerHTML=achievementList.map(([id,title,desc])=>{const done=profile.achievements.includes(id);return `<div class="sw-achievement-card ${done?'unlocked':''}"><strong>${done?'Unlocked · ': 'Locked · '}${title}</strong><small>${desc}</small></div>`}).join('');
+   $p('sw-profile-colors').innerHTML=nameColors.map(([c,n])=>`<button data-color="${c}" style="color:${c}">${n}${profile.ownedNameColors.includes(c)?' ✓':' · '+(c==='#e6ecff'?'Free':'75 🪙')}</button>`).join('');
+   $p('sw-profile-fonts').innerHTML=nameFonts.map(([id,n])=>`<button data-namefont="${id}">${n}${profile.ownedNameFonts.includes(id)?' ✓':' · 100 🪙'}</button>`).join('');
+   $p('sw-profile-borders').innerHTML=profileBorders.map(x=>`<button data-border="${x.id}">${x.name}${profile.ownedBorders.includes(x.id)?' ✓':' · '+x.price+' 🪙'}</button>`).join('');
+   $p('sw-profile-colors').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{let c=b.dataset.color;if(!profile.ownedNameColors.includes(c)){if(s.coins<75){toast('You need 75 coins.');return}s.coins-=75;profile.ownedNameColors.push(c)}profile.nameColor=c;save();update();draw()});
+   $p('sw-profile-fonts').querySelectorAll('[data-namefont]').forEach(b=>b.onclick=()=>{let f=b.dataset.namefont;if(!profile.ownedNameFonts.includes(f)){if(s.coins<100){toast('You need 100 coins.');return}s.coins-=100;profile.ownedNameFonts.push(f)}profile.nameFont=f;save();update();draw()});
+   $p('sw-profile-borders').querySelectorAll('[data-border]').forEach(b=>b.onclick=()=>{let id=b.dataset.border,x=profileBorders.find(y=>y.id===id);if(!profile.ownedBorders.includes(id)){if(s.coins<x.price){toast('You need '+x.price+' coins.');return}s.coins-=x.price;profile.ownedBorders.push(id)}profile.border=id;save();update();draw()});
+  }
+  open.onclick=()=>{modal.classList.add('open');draw()};$p('sw-profile-close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+  const nameInput=$p('sw-profile-name');const commitName=()=>{const clean=nameInput.value.trim().slice(0,20);profile.name=clean||'Student';saveProfile();$p('sw-profile-name-preview').textContent=profile.name;$p('sw-profile-name-preview').style.color=profile.nameColor};
+  nameInput.addEventListener('input',()=>{profile.name=nameInput.value.slice(0,20);$p('sw-profile-name-preview').textContent=profile.name||'Student';$p('sw-profile-name-preview').style.color=profile.nameColor;saveProfile()});nameInput.addEventListener('change',commitName);nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commitName();nameInput.blur();toast('Profile name saved!')}});$p('sw-profile-save').onclick=()=>{commitName();toast('Profile saved!')};
+ };
+ ensureLevelRewards();checkCourseUnlocks();
+}
+swInstallNewUI();
+
+window.StudyWiseRewards={
+answer:(c,q,i,ok)=>{if(ok)award('answer:'+c+':'+q+':'+i,5,'correct answer')},
+quizDone:(c,q,score,total)=>{award('quiz:'+c+':'+q,10,'quiz completed');if(total&&score===total)award('perfect:'+c+':'+q,20,'perfect score')},
+chapter:(c,i)=>award('chapter:'+c+':'+i,30,'chapter completed')
+};
+$('sw-open').onclick=()=>{$('sw-modal').classList.add('open');render()};
+$('sw-close').onclick=()=>$('sw-modal').classList.remove('open');
+$('sw-modal').onclick=e=>{if(e.target===$('sw-modal'))$('sw-modal').classList.remove('open')};
+document.querySelectorAll('.sw-tabs [data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('.sw-tabs [data-tab]').forEach(x=>x.classList.toggle('active',x===b));render()});
+// One-time migration: recognise chapters completed before the rewards shop existed.
+// We can safely verify chapter completion from the existing course progress keys.
+function migrateCompletedChapters(course, storageKey) {
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (e) {}
+  if (!Array.isArray(items)) return;
+  items.forEach(i => {
+    if (!Number.isInteger(i) || i < 0) return;
+    const key = 'chapter:' + course + ':' + i;
+    if (!s.claimed.includes(key)) {
+      s.claimed.push(key);
+      s.coins += 30;
+      s.earned += 30;
+    }
+  });
+}
+['compwise','netwise','webwise'].forEach(course => migrateCompletedChapters(course, course));
+save();
+update();
+profileUI();
+})();
+</script>
+
+</body></html>
